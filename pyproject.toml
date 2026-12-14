@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obsidian-mcp-lite"
+dynamic = ["version"]
+description = "A dependency-free MCP server that gives AI assistants access to an Obsidian vault."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "obsidian", "llm", "ai-agents", "claude"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+[project.urls]
+Repository = "https://github.com/T-Max021/obsidian-mcp-lite"
+
+[project.scripts]
+obsidian-mcp-lite = "obsidian_mcp_lite.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "obsidian_mcp_lite.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
